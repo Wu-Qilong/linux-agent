@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentwork-harness"
+version = "0.1.0"
+description = "A small, inspectable CLI harness for tool-using agents and parallel subagents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "AgentWork contributors"}]
+keywords = ["agents", "llm", "harness", "cli", "openai-compatible"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Wu-Qilong/linux-agent"
+Repository = "https://github.com/Wu-Qilong/linux-agent"
+Issues = "https://github.com/Wu-Qilong/linux-agent/issues"
+
+[project.scripts]
+agentwork = "agentwork.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agentwork*"]
+
+[tool.setuptools.package-data]
+agentwork = ["default.toml"]

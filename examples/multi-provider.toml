@@ -1,0 +1,34 @@
+[runtime]
+workspace = "./workspace"
+state_dir = "./.agentwork"
+concurrency = 4
+max_agents = 12
+max_depth = 1
+max_model_calls = 60
+
+[providers.default]
+base_url = "https://YOUR_MAIN_HOST/v1"
+model = "YOUR_MAIN_MODEL"
+api_key_env = "MAIN_API_KEY"
+token_parameter = "max_completion_tokens"
+
+[providers.fast]
+base_url = "https://YOUR_WORKER_HOST/v1"
+model = "YOUR_WORKER_MODEL"
+api_key_env = "WORKER_API_KEY"
+token_parameter = "max_tokens"
+
+[agents.researcher]
+provider = "fast"
+prompt = "Investigate your task. State assumptions, evidence and limitations."
+
+[agents.reviewer]
+provider = "default"
+prompt = "Independently review the assigned claim. Look for incorrect assumptions and counterexamples."
+
+[agents.coder]
+provider = "fast"
+prompt = "Implement your assigned change; write only to the filenames assigned by the coordinator."
+
+[tools]
+allow_commands = false

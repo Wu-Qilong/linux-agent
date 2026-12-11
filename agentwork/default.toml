@@ -1,0 +1,45 @@
+# AgentWork 0.1 — paths are relative to this configuration file.
+[runtime]
+workspace = "./workspace"
+state_dir = "./.agentwork"
+concurrency = 4
+max_agents = 12                # Includes the main agent; shared across the run.
+max_depth = 1                  # main -> children; children cannot delegate.
+max_steps = 20                 # Per-agent model/tool rounds.
+max_model_calls = 60           # Actual model HTTP attempts, including HTTP retries.
+max_total_tokens = 150000      # Soft ceiling: checked before requests, based on reported usage.
+
+[providers.default]
+base_url = "https://api.openai.com/v1" # Include /v1 if your provider requires it.
+model = ""                    # Set your endpoint's model ID or AGENTWORK_MODEL.
+api_key_env = "OPENAI_API_KEY"  # Key is read from the environment, never placed here.
+max_output_tokens = 4096
+token_parameter = "max_completion_tokens" # Some compatible APIs need "max_tokens".
+timeout = 90
+retries = 2                    # Retries only HTTP 429/500/502/503/504.
+
+# Additional model parameters, if your endpoint supports them:
+# [providers.default.extra_body]
+# temperature = 0.2
+# reasoning_effort = "medium"
+
+[tools]
+allow_commands = false        # Opt in only on a machine/account you trust the model to use.
+command_timeout = 60
+plugins = []                  # Trusted Python functions: ["my_tools:register"].
+
+# Each role may route to another provider and/or model.
+# [providers.fast]
+# base_url = "https://YOUR-ENDPOINT/v1"
+# model = "YOUR-FAST-MODEL"
+# api_key_env = "FAST_API_KEY"
+# token_parameter = "max_tokens"
+# [agents.researcher]
+# provider = "fast"
+
+# An external API available through call_api. Headers expand ${ENV_NAME} locally.
+# [apis.internal_search]
+# description = "Search our documents"
+# url = "https://YOUR-SERVICE/api/search"
+# method = "GET"
+# headers = { Authorization = "Bearer ${SEARCH_API_KEY}" }
